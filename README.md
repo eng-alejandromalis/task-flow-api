@@ -1,20 +1,33 @@
 # TaskFlow
 
-**Simple Task Management System**
+### Simple Task Management System
+
+![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
+![Status](https://img.shields.io/badge/status-in%20development-yellow?style=flat-square)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![JUnit_5](https://img.shields.io/badge/JUnit_5-25A162?style=flat-square&logo=junit5&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 Aplicação web para gerenciamento individual de tarefas, desenvolvida com o objetivo de aplicar boas práticas de engenharia de software, desenvolvimento backend, frontend e cultura DevOps.
 
-## Objetivo
+---
+
+## Objective
 
 Desenvolver uma aplicação simples para cadastrar, consultar, atualizar, concluir e excluir tarefas.
 
 O projeto será desenvolvido incrementalmente, priorizando qualidade de código, testabilidade, documentação e entrega contínua.
 
-## Tecnologias
+## Technologies
 
 ### Backend
-- Java 17
-- Spring Boot 4.2.1
+- Java
+- Spring Boot
 - Spring Data JPA
 - Maven
 - PostgreSQL
@@ -24,30 +37,30 @@ O projeto será desenvolvido incrementalmente, priorizando qualidade de código,
 - Angular
 - TypeScript
 
-### Infraestrutura e DevOps
+### Infrastructure & DevOps
 - Git
 - GitHub
 - Docker
 - Docker Compose
 - Nginx
 
-### Testes
+### Testing
 - JUnit 5
 - Mockito
 - AssertJ
 - JaCoCo
 
-## Arquitetura
+## Architecture
 
 Aplicação monolítica com arquitetura MVC, organizada em camadas de responsabilidade:
 
-- Controller: gerenciamento das requisições HTTP.
-- Service: implementação das regras de negócio.
-- Repository: acesso e persistência dos dados.
-- Entity: representação das entidades persistidas.
-- DTO: transferência de dados entre as camadas da aplicação e a API.
+- **Controller:** gerenciamento das requisições HTTP.
+- **Service:** implementação das regras de negócio.
+- **Repository:** acesso e persistência dos dados.
+- **Entity:** representação das entidades persistidas.
+- **DTO:** transferência de dados entre as camadas da aplicação e a API.
 
-## Funcionalidades do MVP
+## MVP Features
 
 - Cadastro de tarefas.
 - Listagem de tarefas.
@@ -57,7 +70,7 @@ Aplicação monolítica com arquitetura MVC, organizada em camadas de responsabi
 - Conclusão e reabertura de tarefas.
 - Filtragem por situação.
 
-## Estrutura do projeto
+## Project Structure
 
 ```text
 taskflow/
@@ -69,11 +82,11 @@ taskflow/
 └── README.md
 ```
 
-## Desenvolvimento
+## Development Workflow
 
-O projeto será desenvolvido incrementalmente, utilizando Git para controle de versão e branches de funcionalidades.
+O desenvolvimento seguirá um processo incremental, utilizando Git para controle de versão e branches de funcionalidades.
 
-O processo de entrega seguirá as seguintes etapas:
+Etapas do processo de entrega:
 
 1. Planning
 2. Code
@@ -84,18 +97,18 @@ O processo de entrega seguirá as seguintes etapas:
 7. Operation
 8. Monitoring
 
-## Versionamento
+## Versioning
 
 O projeto utiliza Semantic Versioning:
 
 `MAJOR.MINOR.PATCH`
 
-A versão inicial será `0.1.0`.
+Versão inicial: `0.1.0`.
 
-## Status
+## Project Status
 
-Em desenvolvimento — planejamento e estruturação do MVP.
+**In Development** — planejamento e estruturação do MVP.
 
-## Licença
+## License
 
-A definir.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
