@@ -1,10 +1,10 @@
-package model;
+package domain;
 
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tb_taskflow")
-public class Task {
+public class TaskModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,7 +19,7 @@ public class Task {
     @Column(nullable = false)
     private Boolean completed = false;
 
-    public Task() {
+    public TaskModel() {
     }
 
     public Long getId() {
