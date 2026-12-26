@@ -1,9 +1,15 @@
 package domain;
 
-import jakarta.persistence.*;
+import enums.TaskStatus;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "tb_taskflow")
+@Table(name = "tb_task")
 public class TaskModel {
 
     @Id
@@ -17,7 +23,7 @@ public class TaskModel {
     private String description;
 
     @Column(nullable = false)
-    private Boolean completed = false;
+    private TaskStatus status = TaskStatus.PENDING;
 
     public TaskModel() {
     }
@@ -40,13 +46,5 @@ public class TaskModel {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public Boolean getCompleted() {
-        return completed;
-    }
-
-    public void setCompleted(Boolean completed) {
-        this.completed = completed;
     }
 }
