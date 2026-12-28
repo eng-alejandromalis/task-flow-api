@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import dto.TaskDTO.TaskRequestDTO;
+import dto.TaskDTO.TaskResponseDTO;
+import mapper.TaskMapper;
 import org.springframework.stereotype.Service;
 
 import entity.TaskEntity;
@@ -14,14 +16,19 @@ import repository.TaskRepository;
 public class TaskService {
     
     private final TaskRepository taskRepository;
+    private final TaskMapper taskMapper;
 
-    public TaskService(TaskRepository taskRepository) {
+    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper) {
         this.taskRepository = taskRepository;
+        this.taskMapper = taskMapper;
     }
 
     // Cadastra uma nova tarefa
-    public void cadastrarTarefa (TaskEntity entity) {
-        taskRepository.save(entity);
+    public TaskResponseDTO cadastrarTarefa (TaskRequestDTO dto){
+
+        TaskEntity entity = taskMapper.toEntity(dto);
+        TaskEntity saved = taskRepository.save(entity);
+        return taskMapper.toDTO(saved);
     }
 
     // Busca todas as tarefas cadastradas

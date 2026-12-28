@@ -4,6 +4,7 @@ import dto.TaskDTO.TaskRequestDTO;
 import dto.TaskDTO.TaskResponseDTO;
 import entity.TaskEntity;
 import mapper.TaskMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,10 +30,8 @@ public class TaskController {
     public ResponseEntity<TaskResponseDTO> create(
             @RequestBody TaskRequestDTO dto
             ) {
-        TaskEntity entity = taskMapper.toEntity(dto);
-        TaskEntity saved = taskService.cadastrarTarefa(entity);
-        TaskResponseDTO responseDTO = taskMapper.toResponseDTO(saved);
 
-        return ResponseEntity.status(201).body(responseDTO);
+        TaskResponseDTO response = taskService.cadastrarTarefa(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }
