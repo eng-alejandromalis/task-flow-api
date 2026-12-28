@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import entity.TaskEntity;
 import repository.TaskRepository;
 
-import java.util.Optional;
+import java.util.List;
 
 // Coordena a criação da tarefa e suas regras de negócio
 @Service
@@ -31,7 +31,26 @@ public class TaskService {
 
     // Busca a tarefe pelo id
     public TaskResponseDTO findById (Long id) {
-        Optional<TaskEntity> entity = this.taskRepository.findById(id);
-        return taskMapper.toDTO(entity.get());
+        TaskEntity entity = this.taskRepository.findById(id).get();
+        return taskMapper.toDTO(entity);
+    }
+
+    // Busca todas as tarefas
+    public List<TaskResponseDTO> findAll () {
+        List<TaskEntity> listEntity = this.taskRepository.findAll();
+        return taskMapper.listToDTO(listEntity);
+    }
+
+    // Atualiza uma tarefa
+    public TaskResponseDTO update (TaskRequestDTO dto, Long id) {
+        TaskEntity entity = taskMapper.toEntity(dto);
+        entity.setId(id);
+        TaskEntity saved = this.taskRepository.save(entity);
+        return taskMapper.toDTO(saved);
+    }
+
+    // Deleta uma tarefa
+    public void delete (Long id) {
+        this.taskRepository.deleteById(id);
     }
 }

@@ -5,7 +5,7 @@ import dto.TaskDTO.TaskResponseDTO;
 import entity.TaskEntity;
 import org.springframework.stereotype.Component;
 
-import java.util.Optional;
+import java.util.List;
 
 // Converte TaskRequestDTO em TaskEntity e TaskEntity em TaskResponseDTO
 @Component
@@ -32,5 +32,18 @@ public class TaskMapper {
                 taskEntity.getDescription(),
                 taskEntity.getStatus()
         );
+    }
+
+    // Método que converte os dados persistentes em resposta da API
+    public List<TaskResponseDTO> listToDTO(List<TaskEntity> list) {
+
+        return list.stream()
+                .map(task -> new TaskResponseDTO(
+                        task.getId(),
+                        task.getTitle(),
+                        task.getDescription(),
+                        task.getStatus()
+                ))
+                .toList();
     }
 }
