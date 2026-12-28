@@ -1,4 +1,4 @@
-package domain;
+package entity;
 
 import enums.TaskStatus;
 import jakarta.persistence.Entity;
@@ -13,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "tb_task")
-public class TaskModel {
+public class TaskEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

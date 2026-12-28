@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import domain.TaskModel;
+import entity.TaskEntity;
 import repository.TaskRepository;
 
 @Service
@@ -18,23 +18,23 @@ public class TaskService {
     }
 
     // Cadastra uma nova tarefa
-    public void cadastrarTarefa (TaskModel taskModel) {
-        taskRepository.save(taskModel);
+    public void cadastrarTarefa (TaskEntity taskEntity) {
+        taskRepository.save(taskEntity);
     }
 
     // Busca todas as tarefas cadastradas
-    public List<TaskModel> buscarTarefas() {
+    public List<TaskEntity> buscarTarefas() {
         return taskRepository.findAll();
     }
 
     // Busca uma tarefa pelo ID
-    public Optional<TaskModel> buscarTarefaPorId(Long id) {
+    public Optional<TaskEntity> buscarTarefaPorId(Long id) {
         return taskRepository.findById(id);
     }
 
     // Atualiza uma tarefa existente
-    public void atualizarTarefa(TaskModel taskModel) {
-        taskRepository.save(taskModel);
+    public void atualizarTarefa(TaskEntity taskEntity) {
+        taskRepository.save(taskEntity);
     }
 
     // Deleta uma tarefa pelo ID
