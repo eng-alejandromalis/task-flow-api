@@ -3,11 +3,13 @@ package service;
 import java.util.List;
 import java.util.Optional;
 
+import dto.TaskDTO.TaskRequestDTO;
 import org.springframework.stereotype.Service;
 
 import entity.TaskEntity;
 import repository.TaskRepository;
 
+// Coordena a criação da tarefa e suas regras de negócio
 @Service
 public class TaskService {
     
@@ -18,8 +20,8 @@ public class TaskService {
     }
 
     // Cadastra uma nova tarefa
-    public void cadastrarTarefa (TaskEntity taskEntity) {
-        taskRepository.save(taskEntity);
+    public void cadastrarTarefa (TaskEntity entity) {
+        taskRepository.save(entity);
     }
 
     // Busca todas as tarefas cadastradas

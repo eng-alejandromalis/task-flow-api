@@ -5,6 +5,7 @@ import dto.TaskDTO.TaskResponseDTO;
 import entity.TaskEntity;
 import org.springframework.stereotype.Component;
 
+// Converte TaskRequestDTO em TaskEntity e TaskEntity em TaskResponseDTO
 @Component
 public class TaskMapper {
 
@@ -15,11 +16,14 @@ public class TaskMapper {
         taskEntity.setTitle(dto.title());
         taskEntity.setDescription(dto.description());
 
+        // Cria um novo objeto Entity e retorna com os dados do DTO
         return taskEntity;
     }
 
     // Método que converte os dados persistentes em resposta da API
-    public TaskResponseDTO taskResponseDTO(TaskEntity taskEntity) {
+    public TaskResponseDTO toDTO(TaskEntity taskEntity) {
+
+        // Retorna um novo objeto DTO
         return new TaskResponseDTO(
                 taskEntity.getId(),
                 taskEntity.getTitle(),
