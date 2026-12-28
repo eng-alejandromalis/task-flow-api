@@ -5,6 +5,8 @@ import dto.TaskDTO.TaskResponseDTO;
 import entity.TaskEntity;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 // Converte TaskRequestDTO em TaskEntity e TaskEntity em TaskResponseDTO
 @Component
 public class TaskMapper {
