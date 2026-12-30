@@ -1,6 +1,6 @@
-package repository;
+package app.repository;
 
-import entity.TaskEntity;
+import app.entity.TaskEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

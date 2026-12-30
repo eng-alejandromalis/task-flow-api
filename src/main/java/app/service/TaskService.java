@@ -1,12 +1,12 @@
-package service;
+package app.service;
 
-import dto.TaskDTO.TaskRequestDTO;
-import dto.TaskDTO.TaskResponseDTO;
-import mapper.TaskMapper;
+import app.TaskDTO.TaskRequestDTO;
+import app.TaskDTO.TaskResponseDTO;
+import app.mapper.TaskMapper;
 import org.springframework.stereotype.Service;
 
-import entity.TaskEntity;
-import repository.TaskRepository;
+import app.entity.TaskEntity;
+import app.repository.TaskRepository;
 
 import java.util.List;
 

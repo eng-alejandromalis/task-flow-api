@@ -1,11 +1,11 @@
-package controller;
+package app.controller;
 
-import dto.TaskDTO.TaskRequestDTO;
-import dto.TaskDTO.TaskResponseDTO;
+import app.TaskDTO.TaskRequestDTO;
+import app.TaskDTO.TaskResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import service.TaskService;
+import app.service.TaskService;
 
 import java.util.List;
 
@@ -46,7 +46,7 @@ public class TaskController {
         }
     }
 
-    // Busca tarefa pelo id
+    // Busca todas as tarefas
     @GetMapping("/api/findAll")
     public ResponseEntity<List<TaskResponseDTO>> findAll () {
         try {

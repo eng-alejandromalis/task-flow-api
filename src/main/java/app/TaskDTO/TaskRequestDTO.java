@@ -1,4 +1,4 @@
-package dto.TaskDTO;
+package app.TaskDTO;
 
 public record TaskRequestDTO(
         String title,

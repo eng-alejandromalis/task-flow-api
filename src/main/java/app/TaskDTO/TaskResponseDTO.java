@@ -1,6 +1,6 @@
-package dto.TaskDTO;
+package app.TaskDTO;
 
-import enums.TaskStatus;
+import app.enums.TaskStatus;
 
 public record TaskResponseDTO(
         Long id,

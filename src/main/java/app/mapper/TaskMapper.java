@@ -1,8 +1,8 @@
-package mapper;
+package app.mapper;
 
-import dto.TaskDTO.TaskRequestDTO;
-import dto.TaskDTO.TaskResponseDTO;
-import entity.TaskEntity;
+import app.TaskDTO.TaskRequestDTO;
+import app.TaskDTO.TaskResponseDTO;
+import app.entity.TaskEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
