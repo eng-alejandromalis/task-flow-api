@@ -9,6 +9,7 @@ import app.entity.TaskEntity;
 import app.repository.TaskRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 // Coordena a criação da tarefa e suas regras de negócio
 @Service
@@ -30,9 +31,9 @@ public class TaskService {
     }
 
     // Busca a tarefe pelo id
-    public TaskResponseDTO findById (Long id) {
-        TaskEntity entity = this.taskRepository.findById(id).get();
-        return taskMapper.toDTO(entity);
+    public Optional<TaskResponseDTO> findById (Long id) {
+        Optional<TaskEntity> entity = this.taskRepository.findById(id);
+        return entity.map(taskMapper::toDTO);
     }
 
     // Busca todas as tarefas

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import app.service.TaskService;
 
 import java.util.List;
+import java.util.Optional;
 
 // Recebe o JSON, valida a entrada e responde com HTTP
 @RestController
@@ -24,7 +25,7 @@ public class TaskController {
     @PostMapping("/api/save")
     public ResponseEntity<TaskResponseDTO> save(
             @RequestBody TaskRequestDTO dto
-            ) {
+    ) {
         try {
             TaskResponseDTO response = taskService.save(dto);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
@@ -35,20 +36,22 @@ public class TaskController {
 
     // Busca tarefa pelo id
     @GetMapping("/api/findById/{id}")
-    public ResponseEntity<TaskResponseDTO> save(
+    public ResponseEntity<TaskResponseDTO> findById(
             @PathVariable Long id
     ) {
         try {
-            TaskResponseDTO response = taskService.findById(id);
-            return new ResponseEntity<>(response, HttpStatus.OK);
+            Optional<TaskResponseDTO> response = taskService.findById(id);
+            return response.map(taskResponseDTO -> new ResponseEntity<>(taskResponseDTO, HttpStatus.OK))
+                    .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND)
+                    );
         } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     // Busca todas as tarefas
     @GetMapping("/api/findAll")
-    public ResponseEntity<List<TaskResponseDTO>> findAll () {
+    public ResponseEntity<List<TaskResponseDTO>> findAll() {
         try {
             List<TaskResponseDTO> response = taskService.findAll();
             return new ResponseEntity<>(response, HttpStatus.OK);
