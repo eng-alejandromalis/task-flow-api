@@ -76,7 +76,7 @@ public class TaskController {
 
     // Deleta uma tarefa
     @DeleteMapping("/api/delete")
-    public ResponseEntity<TaskResponseDTO> delete(
+    public ResponseEntity<Void> delete(
             @PathVariable Long id
     ) {
         try {

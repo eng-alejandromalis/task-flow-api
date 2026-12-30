@@ -5,7 +5,6 @@ import app.TaskFlowApiApplication;
 import app.TaskDTO.TaskResponseDTO;
 import app.entity.TaskEntity;
 import app.enums.TaskStatus;
-import app.mapper.TaskMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -101,9 +100,8 @@ class TaskControllerTest {
 
         @Test
         @DisplayName("Deve retornar a tarefa")
-        void shouldReturnTaskFindById(Long id) {
+        void shouldReturnTaskFindById() {
             TaskResponseDTO response = taskController.findById(1L).getBody();
-
             assertEquals(new TaskResponseDTO(1L, "Tomar café", "Tomar café", TaskStatus.PENDING), response);
         }
 
@@ -120,26 +118,42 @@ class TaskControllerTest {
     @DisplayName("Testes do método save")
     class Save {
 
-        TaskRequestDTO task = new TaskRequestDTO("Tomar café", "Tomar café", TaskStatus.PENDING);
+        TaskRequestDTO task = new TaskRequestDTO(
+                "Tomar café",
+                "Tomar café",
+                TaskStatus.PENDING
+        );
+
+        TaskResponseDTO response = new TaskResponseDTO(
+                1L,
+                "Tomar café",
+                "Tomar café",
+                TaskStatus.PENDING
+        );
 
         @BeforeEach
         void setup() {
-
-            when(taskService.save(new TaskRequestDTO("Tomar café", "Tomar café", TaskStatus.PENDING)));
+            when(taskService.save(task)).thenReturn(response);
         }
 
         @Test
-        @DisplayName("Deve retornar status 200")
-        void shouldReturnStatus200() {
-            ResponseEntity<TaskResponseDTO> response = taskController.save(task);
-            assertEquals(HttpStatus.OK, response.getStatusCode());
+        @DisplayName("Deve retornar status 201 CREATED")
+        void shouldReturnStatus201() {
+            ResponseEntity<TaskResponseDTO> result = taskController.save(task);
+            assertEquals(HttpStatus.CREATED, result.getStatusCode());
+        }
+
+        @Test
+        @DisplayName("Deve retornar a tarefa criada")
+        void shouldReturnCreatedTask() {
+            TaskResponseDTO result = taskController.save(task).getBody();
+            assertEquals(response, result);
         }
 
         @Test
         @DisplayName("Deve chamar save uma única vez")
-        void shouldCallFindAllOnce() {
-            taskController.findById(1L);
-
+        void shouldCallSaveOnce() {
+            taskController.save(task);
             verify(taskService, times(1)).save(task);
         }
     }
@@ -175,14 +189,14 @@ class TaskControllerTest {
 
         @Test
         @DisplayName("Deve retornar a tarefa")
-        void shouldReturnTaskFindById(Long id) {
+        void shouldReturnTaskUpdate() {
             TaskResponseDTO update = taskController.update(task, 1L).getBody();
-            assertEquals(update, response);
+            assertEquals(response, update);
         }
 
         @Test
         @DisplayName("Deve chamar update uma única vez")
-        void shouldCallFindByIdce() {
+        void shouldCallUpdateOnce() {
             taskController.update(task, 1L);
             verify(taskService, times(1)).update(task, 1L);
         }
@@ -194,14 +208,14 @@ class TaskControllerTest {
 
         @Test
         @DisplayName("Deve retornar status 200")
-        void shouldReturnStatus200(Long id) {
-            ResponseEntity<TaskResponseDTO> response = taskController.delete(1L);
-            assertEquals(HttpStatus.OK, response.getStatusCode());
+        void shouldReturnStatus200() {
+            ResponseEntity<Void> result = taskController.delete(1L);
+            assertEquals(HttpStatus.OK, result.getStatusCode());
         }
 
         @Test
         @DisplayName("Deve chamar delete uma única vez")
-        void shouldCallFindByIdce() {
+        void shouldCallDeleteOnce() {
             taskController.delete(1L);
             verify(taskService, times(1)).delete(1L);
         }
